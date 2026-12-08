@@ -107,3 +107,22 @@ table:not(.cost) td:first-child {width:25%}
 }
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
 
+
+/* Единая высота галерей и стрелки динамики */
+.gallery {--gallery-cols:var(--n,2);--gallery-gap:24px;container-type:inline-size}
+.gallery .photo,.gallery figure img,.gallery .photo-slot {width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center}
+@supports (width:1cqw) {
+  .gallery:not(#photo-02 .gallery) .photo,.gallery:not(#photo-02 .gallery) .photo-slot {height:calc((100cqw - (var(--gallery-cols) - 1) * var(--gallery-gap)) / var(--gallery-cols) * .75)}
+}
+.photo-medium {max-width:540px}
+.photo-large {max-width:680px}
+#photo-04 {--gallery-gap:34px;gap:var(--gallery-gap)}
+#photo-04 figure {position:relative}
+#photo-04 figure:not(:last-child)::after {content:'→';position:absolute;left:100%;width:var(--gallery-gap);top:calc((100% - 33px)/2);transform:translateY(-50%);font:24px/1 Arial,sans-serif;color:var(--personal);text-align:center;pointer-events:none}
+#photo-planning .photo {object-fit:contain}
+#photo-23 {max-width:100%}
+@media(max-width:730px) {
+  .gallery {--gallery-cols:2;--gallery-gap:16px}
+  #photo-04 {--gallery-gap:26px}
+  #photo-04 figure:nth-child(2)::after {content:none}
+}
