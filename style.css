@@ -44,14 +44,6 @@ figure {margin:26px 0 42px}
 .gallery figure {margin:0;min-width:0}
 .gallery.wide,.photo-pair {margin:26px 0 42px}
 .photo,.article figure img {display:block;width:100%;height:auto;border-radius:12px;box-shadow:var(--photo-shadow)}
-/* Единые размеры фотографий в галереях без обрезки и искажений. */
-.gallery .photo,.gallery figure img,.operation-grid .photo,.operation-grid figure img {aspect-ratio:4/3;object-fit:contain;object-position:center;background:#fff}
-/* Фотопротокол: вертикальный портрет и две горизонтальные фотографии зубов. */
-#photo-02 .gallery {align-items:start}
-#photo-02 .gallery > .photo {aspect-ratio:960/1599;height:auto;min-height:0}
-#photo-02 .gallery > div {width:100%;min-width:0;aspect-ratio:1632/1599;grid-template-rows:auto minmax(0,1fr)}
-#photo-02 .gallery > div > .photo:first-child {aspect-ratio:2016/767;height:auto}
-#photo-02 .gallery > div > .photo:last-child {width:auto;max-width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:contain;justify-self:center;align-self:end}
 .photo-slot {width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(140deg,#f1f8f9,#e0eff2);color:#8baeb9;border-radius:12px;box-shadow:var(--photo-shadow)}
 .photo-slot::before {content:"";width:50px;height:50px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='7' width='40' height='34' rx='2' fill='none' stroke='black' stroke-width='2'/%3E%3Ccircle cx='16' cy='17' r='4' fill='black'/%3E%3Cpath d='M5 35 18 24 26 31 34 21 43 33' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
 figcaption {font:14px/1.5 Arial,sans-serif;color:var(--muted);margin-top:12px;max-width:690px}
@@ -107,22 +99,37 @@ table:not(.cost) td:first-child {width:25%}
 }
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
 
-
-/* Единая высота галерей и стрелки динамики */
-.gallery {--gallery-cols:var(--n,2);--gallery-gap:24px;container-type:inline-size}
-.gallery .photo,.gallery figure img,.gallery .photo-slot {width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center}
-@supports (width:1cqw) {
-  .gallery:not(#photo-02 .gallery) .photo,.gallery:not(#photo-02 .gallery) .photo-slot {height:calc((100cqw - (var(--gallery-cols) - 1) * var(--gallery-gap)) / var(--gallery-cols) * .75)}
-}
-.photo-medium {max-width:540px}
-.photo-large {max-width:680px}
-#photo-04 {--gallery-gap:34px;gap:var(--gallery-gap)}
+/* Фотографии: ширина текстовой колонки, без белых рамок. */
+.photo-single {width:66.6667%;max-width:none}
+.photo-single .photo {width:100%;height:auto}
+.gallery {width:100%;align-items:start}
+.gallery .photo,.gallery figure img,.operation-grid .photo {width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;background:none}
+.gallery .photo-slot {aspect-ratio:4/3}
+.right.photo-aside {margin-bottom:20px}
+.right.photo-aside figure {margin:0;max-width:none}
+.right.photo-aside figcaption {margin-top:8px}
+#photo-02 .gallery {position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)!important;gap:16px;align-items:start}
+#photo-02 .gallery > .photo {position:absolute;top:0;left:0;width:calc((100% - 16px)/2.62);height:100%;aspect-ratio:auto;object-fit:cover}
+#photo-02 .gallery > div {grid-column:2;width:100%;min-width:0;grid-template-rows:auto auto}
+#photo-02 .gallery > div > .photo {width:100%;height:auto;aspect-ratio:auto;object-fit:cover}
+#photo-04 {--arrow-gap:34px;gap:var(--arrow-gap);margin:26px 0 42px}
 #photo-04 figure {position:relative}
-#photo-04 figure:not(:last-child)::after {content:'→';position:absolute;left:100%;width:var(--gallery-gap);top:calc((100% - 33px)/2);transform:translateY(-50%);font:24px/1 Arial,sans-serif;color:var(--personal);text-align:center;pointer-events:none}
-#photo-planning .photo {object-fit:contain}
-#photo-23 {max-width:100%}
+#photo-04 .photo {aspect-ratio:1.9;object-fit:fill}
+#photo-04 figure:not(:last-child)::after {content:'→';position:absolute;left:100%;width:var(--arrow-gap);top:calc((100% - 33px)/2);transform:translateY(-50%);font:24px/1 Arial,sans-serif;color:var(--personal);text-align:center;pointer-events:none}
+#photo-07 .photo {aspect-ratio:1.45}
+#photo-11 .diagnostic-pair .photo {aspect-ratio:3/2}
+#photo-11 .diagnostic-portraits {margin-top:24px;grid-template-columns:minmax(0,.77fr) minmax(0,1fr)}
+#photo-11 .diagnostic-portraits .photo:first-child {aspect-ratio:2/3}
+#photo-11 .diagnostic-portraits .photo:last-child {aspect-ratio:.8658}
+#photo-planning .photo {aspect-ratio:1.9;object-fit:fill}
+#photo-21 .photo {aspect-ratio:auto;object-fit:contain}
+#photo-23 {width:100%;max-width:none}
+#photo-23 .photo {aspect-ratio:2.3;object-fit:cover}
+#photo-32 .photo {aspect-ratio:auto;object-fit:contain}
 @media(max-width:730px) {
-  .gallery {--gallery-cols:2;--gallery-gap:16px}
-  #photo-04 {--gallery-gap:26px}
+  .photo-single {width:100%}
+  .right.photo-aside figure {max-width:230px}
+  #photo-04 {--arrow-gap:26px}
   #photo-04 figure:nth-child(2)::after {content:none}
+  #photo-11 .diagnostic-portraits {margin-top:16px}
 }
