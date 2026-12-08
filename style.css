@@ -6,7 +6,7 @@ body {margin:0;background:#fff;color:var(--text);font:18px/1.65 Arial,sans-serif
 .page {max-width:1150px;padding:64px 36px 80px;margin:auto}
 .article {display:flow-root;margin-right:calc(var(--side) + var(--gap))}
 h1,h2,h3,h4 {font-family:Arial,sans-serif;font-weight:700}
-h1 {font-family:"Open Sans",Arial,sans-serif;width:calc(100% + var(--side) + var(--gap));color:var(--heading-dark);font-size:clamp(36px,5vw,60px);line-height:1.18;letter-spacing:.012em;margin:0 0 44px;text-wrap:balance}
+h1 {font-family:"Google Sans",Arial,sans-serif;width:calc(100% + var(--side) + var(--gap));color:var(--heading-dark);font-size:clamp(36px,5vw,60px);line-height:1.18;letter-spacing:.012em;margin:0 0 44px;text-wrap:balance}
 h2 {color:var(--heading);font-size:34px;line-height:1.25;margin:76px 0 25px}
 h3 {color:var(--heading-soft);font-size:23px;line-height:1.35;margin:48px 0 18px}
 h4 {color:var(--heading-soft);font-size:18px;line-height:1.6;margin:34px 0 12px}
