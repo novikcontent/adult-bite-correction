@@ -133,3 +133,13 @@ table:not(.cost) td:first-child {width:25%}
   #photo-04 figure:nth-child(2)::after {content:none}
   #photo-11 .diagnostic-portraits {margin-top:16px}
 }
+
+/* Щётки и хронология восстановления */
+#photo-29,#photo-31 {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#photo-29 .photo {aspect-ratio:4/5;object-fit:contain;box-shadow:none;background:none}
+#photo-31 .photo {aspect-ratio:4/5;object-fit:cover;object-position:center}
+#photo-29 figcaption,#photo-31 figcaption {margin-top:8px}
+@media(max-width:730px) {
+#photo-29,#photo-31 {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#photo-29 figcaption,#photo-31 figcaption {font-size:12px}
+}
