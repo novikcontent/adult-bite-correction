@@ -44,6 +44,12 @@ figure {margin:26px 0 42px}
 .gallery figure {margin:0;min-width:0}
 .gallery.wide,.photo-pair {margin:26px 0 42px}
 .photo,.article figure img {display:block;width:100%;height:auto;border-radius:12px;box-shadow:var(--photo-shadow)}
+/* Единые размеры фотографий в галереях без обрезки и искажений. */
+.gallery .photo,.gallery figure img,.operation-grid .photo,.operation-grid figure img {aspect-ratio:4/3;object-fit:contain;object-position:center;background:#fff}
+/* Фотопротокол: вертикальный портрет и две горизонтальные фотографии зубов. */
+#photo-02 .gallery {align-items:stretch}
+#photo-02 .gallery > .photo {aspect-ratio:3/4;height:100%;min-height:0}
+#photo-02 .gallery > div > .photo {aspect-ratio:2/1}
 .photo-slot {width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(140deg,#f1f8f9,#e0eff2);color:#8baeb9;border-radius:12px;box-shadow:var(--photo-shadow)}
 .photo-slot::before {content:"";width:50px;height:50px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='7' width='40' height='34' rx='2' fill='none' stroke='black' stroke-width='2'/%3E%3Ccircle cx='16' cy='17' r='4' fill='black'/%3E%3Cpath d='M5 35 18 24 26 31 34 21 43 33' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
 figcaption {font:14px/1.5 Arial,sans-serif;color:var(--muted);margin-top:12px;max-width:690px}
