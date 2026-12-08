@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@700&display=swap');
 :root {--text:#252525;--heading-dark:#0e6266;--heading:#116e73;--heading-soft:#167d80;--personal:#519780;--muted:#656b70;--link:#597b9f;--visited:#857398;--line:#d7e3e7;--side:230px;--gap:54px;--shadow:0 5px 25px rgba(44,91,100,.09);--photo-shadow:0 6px 18px rgba(44,91,100,.11)}
 * {box-sizing:border-box}
 html {scroll-behavior:smooth;scroll-padding-top:24px}
