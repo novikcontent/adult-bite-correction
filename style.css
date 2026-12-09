@@ -135,7 +135,8 @@ table:not(.cost) td:first-child {width:25%}
 /* Щётки и хронология восстановления */
 #photo-29,#photo-31 {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 #photo-29 .photo {aspect-ratio:4/5;object-fit:cover;object-position:center;box-shadow:var(--photo-shadow);background:none}
-#photo-29 figure:nth-child(3) .photo {object-fit:contain;object-position:center;background:#fff}
+#photo-29 figure:nth-child(3) {position:relative}
+#photo-29 figure:nth-child(3) .photo {box-sizing:border-box;object-fit:contain;object-position:center;background:#fff;padding:0 0 0 28%;aspect-ratio:4/5}
 #photo-31 .photo {aspect-ratio:4/5;object-fit:cover;object-position:center}
 #photo-29 figcaption,#photo-31 figcaption {margin-top:8px}
 @media(max-width:730px) {
