@@ -34,7 +34,7 @@ li::marker {color:var(--heading-soft)}
 .right p {margin:0 0 20px}
 .right p:last-child {margin-bottom:0}
 .right figure {margin:0 0 14px}
-.document-card {background:#fff;padding:24px;margin:22px 0 30px;border-radius:6px;box-shadow:var(--shadow)}
+.document-card {background:#fff;padding:24px;margin:22px 0 30px;border-radius:12px;box-shadow:var(--shadow)}
 .document-card figure {margin-bottom:0}
 .document-card .photo,.document-card .photo-slot {box-shadow:none}
 figure {margin:26px 0 42px}
@@ -140,4 +140,13 @@ table:not(.cost) td:first-child {width:25%}
 @media(max-width:730px) {
 #photo-29,#photo-31 {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #photo-29 figcaption,#photo-31 figcaption {font-size:12px}
+}
+
+/* Фото в зеркале на уровне карточки с выпиской; фотографии питания вертикально. */
+.right.mirror-aside {margin-top:22px;padding-top:0}
+#photo-27.food-stack {width:66.6667%;grid-template-columns:minmax(0,1fr);gap:24px}
+#photo-27.food-stack .photo {aspect-ratio:auto;height:auto;object-fit:contain}
+@media(max-width:730px) {
+  .right.mirror-aside {margin-top:0}
+  #photo-27.food-stack {width:100%;gap:16px}
 }
